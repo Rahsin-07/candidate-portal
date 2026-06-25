@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Zoho Candidate Form</title>
+</head>
+
+<body>
+
+    <h2>Candidate Form</h2>
+
+    <form id="candidateForm">
+
+        <input id="firstName" placeholder="First Name"><br><br>
+        <input id="lastName" placeholder="Last Name"><br><br>
+        <input id="email" placeholder="Email"><br><br>
+        <input id="phone" placeholder="Phone"><br><br>
+        <input id="city" placeholder="City"><br><br>
+        <input id="experience" placeholder="Experience"><br><br>
+        <input id="jobTitle" placeholder="Job Title"><br><br>
+        <input id="salary" placeholder="Expected Salary"><br><br>
+        <input id="skillSet" placeholder="Skill Set"><br><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <script>
+        document.getElementById("candidateForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const res = await fetch("/candidate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    firstName: document.getElementById("firstName").value,
+                    lastName: document.getElementById("lastName").value,
+                    email: document.getElementById("email").value,
+                    phone: document.getElementById("phone").value,
+                    city: document.getElementById("city").value,
+                    experience: document.getElementById("experience").value,
+                    jobTitle: document.getElementById("jobTitle").value,
+                    salary: document.getElementById("salary").value,
+                    skillSet: document.getElementById("skillSet").value
+                })
+            });
+
+            const data = await res.json();
+            alert("Submitted Successfully!");
+            console.log(data);
+        });
+    </script>
+
+</body>
+
+</html>
